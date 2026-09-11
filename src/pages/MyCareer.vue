@@ -53,7 +53,7 @@
 <script setup lang="ts">
 const work = [
   {
-    role: 'Founding Software Engineer (Security Engineering)',
+    role: 'Founding Software Engineer',
     company: 'Jaunt',
     location: 'remote',
     period: 'Feb 2026 – Aug 2026',

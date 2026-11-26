@@ -1,56 +1,67 @@
 <template>
-  <div class="careers-container terminal-card">
-    <h1>Career Overview</h1>
-
-    <!-- Work Experience -->
-    <div class="section">
-      <h2>Work Experience</h2>
-      <div class="card" v-for="job in work" :key="job.role">
-        <h3>{{ job.role }}</h3>
-        <p class="inst">{{ job.company }}</p>
-        <p class="meta">{{ job.location }} • {{ job.period }}</p>
-        <ul>
-          <li v-for="bullet in job.bullets" :key="bullet">{{ bullet }}</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Skills -->
-    <div class="section">
-      <h2>Skills</h2>
-      <div class="card">
-        <template v-for="(items, category) in skills" :key="category">
-          <h3>{{ category }}</h3>
-          <div class="pill-row">
-            <span class="pill" v-for="s in items" :key="s">{{ s }}</span>
+  <header class="page-head">
+    <p class="kicker">Career</p>
+    <h1 class="page-title">Career overview</h1>
+  </header>
+  <div class="career-layout">
+    <nav aria-label="Career sections" class="career-menu glass">
+      <a v-for="section in sections" :key="section.id" :href="'#' + section.id">{{
+        section.title
+      }}</a>
+    </nav>
+    <div class="career-body">
+      <section id="experience">
+        <h2 class="section-title">Work experience</h2>
+        <details v-for="(job, i) in work" :key="job.company" :open="i === 0" class="record glass">
+          <summary>
+            <span class="meta">{{ job.period }}</span>
+            <span class="role">{{ job.role }}</span>
+            <span class="inst">{{ job.company }} · {{ job.location }}</span>
+          </summary>
+          <ul>
+            <li v-for="bullet in job.bullets" :key="bullet">{{ bullet }}</li>
+          </ul>
+        </details>
+      </section>
+      <section id="skills">
+        <h2 class="section-title">Skills</h2>
+        <div class="record glass">
+          <div v-for="(items, category) in skills" :key="category" class="skill-group">
+            <h3>{{ category }}</h3>
+            <div class="pills">
+              <span v-for="s in items" :key="s">{{ s }}</span>
+            </div>
           </div>
-        </template>
-      </div>
-    </div>
-
-    <!-- Education -->
-    <div class="section">
-      <h2>Education</h2>
-      <div class="card" v-for="edu in education" :key="edu.degree">
-        <h3>{{ edu.degree }}</h3>
-        <p class="inst">{{ edu.institution }}</p>
-        <p class="meta">{{ edu.location }} • {{ edu.year }}</p>
-        <p class="details">{{ edu.details }}</p>
-      </div>
-    </div>
-
-    <!-- Certifications -->
-    <div class="section">
-      <h2>Certifications</h2>
-      <div class="card" v-for="cert in certifications" :key="cert.name">
-        <h3>{{ cert.name }}</h3>
-        <p class="meta">{{ cert.issuer }} — {{ cert.year }}</p>
-      </div>
+        </div>
+      </section>
+      <section id="education">
+        <h2 class="section-title">Education</h2>
+        <article v-for="edu in education" :key="edu.degree" class="record glass">
+          <p class="meta">{{ edu.year }}</p>
+          <h3>{{ edu.degree }}</h3>
+          <p class="inst">{{ edu.institution }} · {{ edu.location }}</p>
+          <p>{{ edu.details }}</p>
+        </article>
+      </section>
+      <section id="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <article v-for="cert in certifications" :key="cert.name" class="record glass">
+          <p class="meta">{{ cert.year }}</p>
+          <h3>{{ cert.name }}</h3>
+          <p class="inst">{{ cert.issuer }}</p>
+        </article>
+      </section>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+const sections = [
+  { id: 'experience', title: 'Work experience' },
+  { id: 'skills', title: 'Skills' },
+  { id: 'education', title: 'Education' },
+  { id: 'certifications', title: 'Certifications' },
+]
 const work = [
   {
     role: 'Founding Software Engineer',
@@ -252,108 +263,128 @@ const certifications = [
 </script>
 
 <style scoped>
-.careers-container {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
+.career-layout {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.32fr) 1fr;
+  gap: clamp(24px, 4vw, 60px);
 }
-
-/* Sections */
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.career-menu {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  padding: 10px;
+  display: grid;
+  border-radius: 18px;
 }
-
-/* Each card */
-.card {
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 1.5rem;
-  border-radius: 1.3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
+.career-menu a {
+  padding: 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 0.92rem;
 }
-
-h1 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
+.career-menu a:hover {
+  background: var(--tint);
 }
-
+.career-body {
+  min-width: 0;
+}
+section {
+  scroll-margin-top: 16px;
+}
+section + section {
+  margin-top: 44px;
+}
 h2 {
-  font-size: 1.7rem;
-  margin-top: 1rem;
+  margin-bottom: 20px;
 }
-
-h3 {
-  margin: 0;
-  font-size: 1.3rem;
+.record {
+  padding: clamp(20px, 2.9vw, 34px);
+  margin-bottom: 12px;
 }
-
-.inst {
-  opacity: 0.85;
+summary {
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 35px;
 }
-
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '+';
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 1px solid var(--line);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+details[open] summary::after {
+  content: '−';
+}
+summary span {
+  display: block;
+}
 .meta {
-  opacity: 0.75;
-  font-size: 0.9rem;
+  color: var(--accent);
+  font: 0.74rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
 }
-
-/* Skill Pills */
-.pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.5rem;
+h3,
+.role {
+  font: 400 1.5rem/1.2 var(--serif);
+  letter-spacing: -0.025em;
 }
-
-.pill {
-  background: rgba(255, 255, 255, 0.17);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  backdrop-filter: blur(6px);
-  transition: background 0.2s ease;
+.inst {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin-top: 6px;
 }
-
-.pill:hover {
-  background: rgba(255, 255, 255, 0.27);
-}
-
-/* Lists */
 ul {
-  padding-left: 1.2rem;
-  margin: 0;
+  margin: 20px 0 0;
+  padding: 18px 0 0 18px;
+  border-top: 1px solid var(--line);
 }
-
-li {
-  opacity: 0.9;
-  margin-bottom: 0.4rem;
+li,
+.record > p:last-child {
+  color: var(--muted);
 }
-
-.terminal-card {
-  width: 95vw;
-  height: auto;
-  max-width: 1100px;
-
-  background: rgba(0, 0, 0, 0.35); /* transparent dark overlay */
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(8px);
-
-  border-radius: 1.5rem; /* soft rounded corners */
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-
-  padding: 2.5rem;
-  padding-top: 1rem;
+li + li {
+  margin-top: 0.65rem;
+}
+.skill-group + .skill-group {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.pills {
   display: flex;
-  flex-direction: column;
-  /* justify-content: center;
-  align-items: center; */
-  box-sizing: border-box;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.pills span {
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  background: var(--tint);
+  border-radius: 20px;
+}
+@media (max-width: 700px) {
+  .career-layout {
+    grid-template-columns: 1fr;
+  }
+  .career-menu {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .career-menu a {
+    padding: 8px;
+  }
 }
 </style>

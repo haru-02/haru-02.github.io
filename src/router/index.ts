@@ -13,7 +13,9 @@ const router = createRouter({
     { path: '/career', component: Career },
     { path: '/contact', component: Contact },
   ],
-  scrollBehavior() {
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash && document.getElementById(to.hash.slice(1))) return { el: to.hash }
     return { top: 0 }
   },
 })

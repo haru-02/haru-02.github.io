@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
+import ProjectPreview from '@/components/ProjectPreview.vue'
+import { projects } from '@/data/portfolio'
 
 const roles = [
   'Software Engineer',
@@ -8,179 +10,266 @@ const roles = [
   'Tech writer',
   'Reader',
 ]
+const roleIndex = ref(0)
+let rotation: ReturnType<typeof setInterval> | undefined
+
 onMounted(() => {
-  const textEl = document.querySelector('.typing-content') as HTMLElement | null
-  if (!textEl) return
-  let i = 0
-  let j = 0
-  let deleting = false
-
-  function type() {
-    const current = roles[i] ?? ''
-    if (!textEl) return
-    if (!deleting) {
-      textEl.textContent = current.slice(0, j++)
-      if (j > current.length) {
-        deleting = true
-        setTimeout(type, 1000)
-        return
-      }
-    } else {
-      textEl.textContent = current.slice(0, j--)
-      if (j < 0) {
-        deleting = false
-        i = (i + 1) % roles.length
-        j = 0
-      }
-    }
-    setTimeout(type, deleting ? 40 : 70)
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    rotation = setInterval(() => {
+      roleIndex.value = (roleIndex.value + 1) % roles.length
+    }, 4000)
   }
-
-  type()
 })
+onUnmounted(() => clearInterval(rotation))
+const featured = projects.filter((project) => project.id)
 </script>
 
 <template>
-  <div class="terminal-card">
-    <div class="header">
-      <img src="/headshot.jpeg" class="hero-image" />
-      <div class="header-text">
-        <h1>Rahul Balaji</h1>
-        <p class="typing-text">
-          <span class="typing-content"></span><span class="typing-cursor"></span>
-        </p>
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-copy">
+      <div class="role">
+        <i aria-hidden="true"></i>
+        <Transition name="role-fade" mode="out-in">
+          <span :key="roleIndex">{{ roles[roleIndex] }}</span>
+        </Transition>
+      </div>
+      <h1 id="name">Rahul <em>Balaji</em></h1>
+      <p>
+        Software Engineer with experience building cloud services, developer tools, AI-assisted
+        workflows, and full-stack applications from design through production.
+      </p>
+      <div class="actions">
+        <RouterLink to="/portfolio" class="button primary"
+          >View portfolio <span aria-hidden="true">→</span></RouterLink
+        >
+        <RouterLink to="/contact" class="button">Get in touch</RouterLink>
       </div>
     </div>
-    <p class="intro-paragraph">
-      Software Engineer with experience building cloud services, developer tools, AI-assisted
-      workflows, and full-stack applications from design through production. Experienced in
-      TypeScript, Python, AWS, Cloudflare Workers, APIs, Docker, Linux, and automated engineering
-      workflows, with hands-on work in MCP integrations, AI agents, testing, debugging, and data
-      validation. Proven track record of owning ambiguous problems, automating engineering
-      workflows, and building reliable systems with strong correctness and security guardrails.
-    </p>
-  </div>
+  </section>
+
+  <section class="selected" aria-labelledby="work-heading">
+    <div class="section-head">
+      <h2 class="section-title" id="work-heading">Selected work</h2>
+      <RouterLink to="/portfolio" class="text-link"
+        >All projects <span aria-hidden="true">→</span></RouterLink
+      >
+    </div>
+    <div class="featured-grid">
+      <RouterLink
+        v-for="p in featured"
+        :key="p.name"
+        :to="{ path: '/portfolio', hash: '#' + p.id }"
+        class="feature glass"
+      >
+        <ProjectPreview :image="p.image" :project-id="p.id" />
+        <div class="caption">
+          <span class="category">{{ p.category }}</span>
+          <h3>{{ p.id === 'esbmc' ? 'ESBMC Python Frontend' : p.name }}</h3>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </div>
+      </RouterLink>
+    </div>
+  </section>
+  <section class="about glass">
+    <h2 class="section-title">Background</h2>
+    <div>
+      <p>
+        Experienced in TypeScript, Python, AWS, Cloudflare Workers, APIs, Docker, Linux, and
+        automated engineering workflows, with hands-on work in MCP integrations, AI agents, testing,
+        debugging, and data validation. Proven track record of owning ambiguous problems, automating
+        engineering workflows, and building reliable systems with strong correctness and security
+        guardrails.
+      </p>
+      <RouterLink to="/career" class="text-link"
+        >Explore my career <span aria-hidden="true">→</span></RouterLink
+      >
+    </div>
+  </section>
 </template>
 
 <style scoped>
-.intro-paragraph {
-  margin-top: 1rem;
-  font-size: 1.2rem;
-  line-height: 1.5;
-  max-width: auto;
-  color: rgba(255, 255, 255, 0.85);
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: var(--glass-edge);
+  background: linear-gradient(105deg, #29232be0 5%, #2b262ea8 48%, #39333a20 85%);
 }
-
-.terminal-card {
-  width: 95vw;
-  height: auto;
-  max-width: 1100px;
-
-  background: rgba(0, 0, 0, 0.35); /* transparent dark overlay */
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(8px);
-
-  border-radius: 1.5rem; /* soft rounded corners */
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-
-  padding: 2.5rem;
-  padding-top: 4rem;
-  display: flex;
-  flex-direction: column;
-  /* justify-content: center;
-  align-items: center; */
-
-  box-sizing: border-box;
+.hero::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  mask-image: linear-gradient(100deg, black 15%, #000d 40%, transparent 75%);
 }
-
-.header {
+.hero-copy {
+  position: relative;
+  padding: clamp(46px, 5.6vw, 80px) clamp(26px, 5.1vw, 76px);
+}
+.role-fade-enter-active,
+.role-fade-leave-active {
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+.role-fade-enter-from {
+  opacity: 0;
+  transform: translateY(3px);
+}
+.role-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+.role {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font: 600 0.72rem/1.3 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.role i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px #efc59a1c;
+}
+h1 {
+  font-size: clamp(4.35rem, 7.65vw, 7.45rem);
+  margin: 14px 0 18px;
+  letter-spacing: -0.075em;
+}
+h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+.hero p {
+  max-width: min(49%, 480px);
+  font-size: clamp(1rem, 1.22vw, 1.12rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.actions,
+.section-head {
   display: flex;
   align-items: center;
-  gap: 2rem;
-  max-width: 700px;
 }
-
-.hero-image {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-  object-position: center top;
+.actions {
+  gap: 10px;
+  margin-top: 28px;
+  flex-wrap: wrap;
 }
-
-.header-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0rem;
+.selected,
+.about {
+  margin-top: clamp(38px, 4.5vw, 68px);
 }
-
-.header-text h1 {
-  font-size: 2.5rem;
+.section-head {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.text-link {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.88rem;
   font-weight: 600;
-  margin: 0;
-  line-height: 1;
+  text-decoration: none;
 }
-
-.header-text p {
-  font-size: 1.7rem;
-  opacity: 0.9;
+.text-link:hover {
+  text-decoration: underline;
 }
-
-.typing-text {
-  font-size: 1.7rem;
-  opacity: 0.9;
-  display: inline-block;
-  white-space: nowrap;
-  min-width: 220px;
-  min-height: 20px;
-  width: auto;
-  overflow: hidden;
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
 }
-
-.typing-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1.2em;
-  background: rgba(255, 255, 255, 0.8);
-  margin-left: 2px;
-  animation: blink 0.8s infinite;
-  vertical-align: middle;
+.feature {
+  border-radius: 20px;
+  padding: 9px;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    background 0.2s;
 }
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
+.feature:hover {
+  transform: translateY(-4px);
+  background: #37303bd4;
+}
+.caption {
+  position: relative;
+  padding: 18px 38px 13px 12px;
+}
+.category {
+  font: 600 0.66rem/1.5 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h3 {
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-family: var(--serif);
+  font-weight: 500;
+  margin-top: 5px;
+  letter-spacing: -0.035em;
+}
+.arrow {
+  position: absolute;
+  right: 7px;
+  bottom: 14px;
+  width: 30px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.about {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 28px;
+  padding: clamp(24px, 4vw, 50px);
+}
+.about p {
+  color: var(--muted);
+}
+.about a {
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .hero p {
+    max-width: 62%;
   }
-  50% {
-    opacity: 0;
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-@media (max-width: 768px) {
-  .header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+@media (max-width: 580px) {
+  .hero {
+    background: linear-gradient(0deg, #252027e8 12%, #252027ae 56%, #2520271c);
   }
-
-  .header-text {
-    align-items: center;
+  .hero::before {
+    mask-image: linear-gradient(0deg, black 8%, #000b 60%, transparent 95%);
   }
-
-  .header-text h1 {
-    font-size: 1.5rem;
+  .hero-copy {
+    padding: 115px 22px 30px;
   }
-
-  .header-text p {
-    font-size: 0.9rem;
+  .hero p {
+    max-width: 100%;
   }
-
-  .terminal-card {
-    margin-top: 2rem;
-    padding: 1rem;
+  h1 {
+    font-size: clamp(3.4rem, 13vw, 4.9rem);
+  }
+  .featured-grid,
+  .about {
+    grid-template-columns: 1fr;
+  }
+  .about {
+    gap: 15px;
   }
 }
 </style>

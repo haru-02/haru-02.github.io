@@ -1,5 +1,19 @@
 export const projects = [
   {
+    name: 'Paytm Lifeline',
+    id: 'paytm-lifeline',
+    category: 'Top 12 finalist · Jury selection',
+    stack: 'Python • Sarvam AI • Document analysis',
+    description:
+      'Built a prototype that helps families prepare a health insurance claim after a hospital stay. It matches hospital bill items to policy clauses and drafts a reimbursement request with citations patients can check. A simulated settlement shows how a caregiver can question an unexplained deduction.',
+    recognition:
+      'Top 12 finalist and jury selection winner at the Paytm Build for India AI Hackathon in Chennai.',
+    demo: null,
+    repo: 'https://github.com/haru-02/lifeline',
+    pitch: 'https://github.com/haru-02/lifeline/blob/main/docs/presentation/pitch.md',
+    image: '/paytm-lifeline.png',
+  },
+  {
     name: 'Wraiter',
     id: 'wraiter',
     category: 'AI Engineering',

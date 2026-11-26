@@ -185,7 +185,7 @@ h1 em {
 }
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.6vw, 24px);
 }
 .feature {
@@ -240,12 +240,14 @@ h3 {
 .about a {
   margin-top: 16px;
 }
+@media (max-width: 1000px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 760px) {
   .hero p {
     max-width: 62%;
-  }
-  .featured-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 580px) {

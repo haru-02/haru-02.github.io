@@ -14,10 +14,14 @@ import { projects, talks } from '@/data/portfolio'
       <div class="project-copy">
         <h2>{{ p.name }}</h2>
         <p class="stack">{{ p.stack }}</p>
+        <p v-if="p.recognition">
+          <strong>{{ p.recognition }}</strong>
+        </p>
         <p>{{ p.description }}</p>
         <div class="links">
           <a v-if="p.demo" :href="p.demo" target="_blank" rel="noreferrer">Live demo ↗</a>
           <a :href="p.repo" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a v-if="p.pitch" :href="p.pitch" target="_blank" rel="noreferrer">Elevator pitch ↗</a>
         </div>
       </div>
     </article>

@@ -2,6 +2,7 @@ export const projects = [
   {
     name: 'Paytm Lifeline',
     id: 'paytm-lifeline',
+    featuredOrder: 4,
     category: 'Top 12 finalist · Jury selection',
     stack: 'Python • Sarvam AI • Document analysis',
     description:
@@ -16,6 +17,7 @@ export const projects = [
   {
     name: 'Wraiter',
     id: 'wraiter',
+    featuredOrder: 1,
     category: 'AI Engineering',
     stack: 'Cloudflare Workers • AI • BHVR Stack (Bun, Hono, Vite+React) • TypeScript',
     description:
@@ -27,6 +29,7 @@ export const projects = [
   {
     name: 'Desert Monkey',
     id: 'desert-monkey',
+    featuredOrder: 2,
     category: 'Language Design',
     stack: 'OCaml • Dune • Alcotest • Systems Programming',
     description:
@@ -38,6 +41,7 @@ export const projects = [
   {
     name: 'ESBMC Python Frontend & static analysis',
     id: 'esbmc',
+    featuredOrder: 3,
     category: 'Formal Verification',
     stack: 'C++ • Python • SMT Solvers • Static Analysis',
     description:

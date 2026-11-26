@@ -3,7 +3,7 @@ defineProps<{ image: string; projectId?: string }>()
 </script>
 
 <template>
-  <div class="preview" :class="projectId">
+  <div class="preview" :class="[projectId, { framed: projectId }]">
     <img :src="image" alt="" loading="lazy" />
   </div>
 </template>
@@ -38,9 +38,12 @@ defineProps<{ image: string; projectId?: string }>()
     radial-gradient(ellipse at 85% 0, #54726b, transparent 65%),
     linear-gradient(120deg, #425d58, #2d4441);
 }
-.wraiter::before,
-.desert-monkey::before,
-.esbmc::before {
+.paytm-lifeline {
+  background:
+    radial-gradient(ellipse at 85% 0, #547587, transparent 67%),
+    linear-gradient(120deg, #405965, #283b48);
+}
+.framed::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -48,9 +51,7 @@ defineProps<{ image: string; projectId?: string }>()
   background-size: 5px 5px;
   opacity: 0.5;
 }
-.wraiter img,
-.desert-monkey img,
-.esbmc img {
+.framed img {
   position: relative;
   width: 77%;
   height: auto;

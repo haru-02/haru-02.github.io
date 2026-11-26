@@ -21,7 +21,9 @@ onMounted(() => {
   }
 })
 onUnmounted(() => clearInterval(rotation))
-const featured = projects.filter((project) => project.id)
+const featured = projects
+  .filter((project) => project.featuredOrder !== undefined)
+  .sort((a, b) => a.featuredOrder - b.featuredOrder)
 </script>
 
 <template>

@@ -12,16 +12,24 @@
     <div class="career-body">
       <section id="experience">
         <h2 class="section-title">Work experience</h2>
-        <details v-for="(job, i) in work" :key="job.company" :open="i === 0" class="record glass">
-          <summary>
+        <component
+          :is="job.bullets.length ? 'details' : 'article'"
+          v-for="job in work"
+          :key="job.company"
+          :open="job === firstJobWithBullets || undefined"
+          class="record glass"
+        >
+          <component :is="job.bullets.length ? 'summary' : 'div'" class="job-heading">
             <span class="meta">{{ job.period }}</span>
             <span class="role">{{ job.role }}</span>
-            <span class="inst">{{ job.company }} · {{ job.location }}</span>
-          </summary>
-          <ul>
+            <span class="inst"
+              >{{ job.company }}{{ job.location ? ` · ${job.location}` : '' }}</span
+            >
+          </component>
+          <ul v-if="job.bullets.length">
             <li v-for="bullet in job.bullets" :key="bullet">{{ bullet }}</li>
           </ul>
-        </details>
+        </component>
       </section>
       <section id="skills">
         <h2 class="section-title">Skills</h2>
@@ -63,6 +71,12 @@ const sections = [
   { id: 'certifications', title: 'Certifications' },
 ]
 const work = [
+  {
+    role: 'Software Engineer',
+    company: 'Nilay Foundation',
+    period: 'Dec 2026 – Present',
+    bullets: [],
+  },
   {
     role: 'Founding Software Engineer',
     company: 'Jaunt',
@@ -117,6 +131,7 @@ const work = [
     ],
   },
 ]
+const firstJobWithBullets = work.find((job) => job.bullets.length)
 
 const skills = {
   'Programming Languages': ['Python', 'TypeScript', 'Java', 'C/C++', 'SQL', 'OCaml'],
@@ -325,7 +340,7 @@ summary::after {
 details[open] summary::after {
   content: '−';
 }
-summary span {
+.job-heading span {
   display: block;
 }
 .meta {

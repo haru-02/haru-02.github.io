@@ -4,14 +4,15 @@ import Home from '@/pages/HomePage.vue'
 import Portfolio from '@/pages/MyPortfolio.vue'
 import Career from '@/pages/MyCareer.vue'
 import Contact from '@/pages/ContactMe.vue'
+import { routePaths } from './paths'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: Home },
-    { path: '/portfolio', component: Portfolio },
-    { path: '/career', component: Career },
-    { path: '/contact', component: Contact },
+    { path: routePaths.portfolio, component: Portfolio },
+    { path: routePaths.career, component: Career },
+    { path: routePaths.contact, component: Contact },
   ],
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition
